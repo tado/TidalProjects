@@ -1,0 +1,79 @@
+once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+
+once $ s "midi" # ccn 118 # ccv 127 # midichan 15
+
+setcps(105/240)
+
+hush
+
+do
+  hush
+  once $ s "midi" # ccn 118 # ccv 127 # midichan 15  
+
+d12 ccv (segment 16 $ range 0 127 rand) # ccn 1 # s "midi"
+
+do
+  let shift = "<0 0 5 -5 7 -7 2 -2>/4"
+  -- let shift = 0
+  resetCycles
+  -- hush
+  once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+  d1
+    $ sometimesBy 0.2 (rev)
+    $ s "midi(11, 16)"
+    # note "<c5'sus2>/2"    
+    |+ note shift
+    # amp (range 0.4 0.8 $ rand)
+  d2
+    $ jux (("5, 3, 10"/16)~>)
+    $ sometimesBy 0.1 (brak)
+    $ s "midi(3, 8)"
+    # pan (rand)
+    # note "c6"
+    |+ note (scale "majPent" (irand 9))
+    -- |+ note "0, 5"
+    |+ note shift
+    -- # legato (range 0.25 1.0 $ rand)
+    # midichan 1  
+    # amp 0.7
+  d3
+    $ s "midi"
+    # note "c5"
+    |+ note (scale "majPent" (irand 5))
+    |+ note "0, 5"
+    |+ note shift
+    -- |+ note "[-5, 0, 5, 7, 12, 19]"
+    -- # legato 1
+    -- |+ note 12
+    # amp 0.7
+    # midichan 2
+  d4
+    $ s "midi(10, 16)"
+    # note "<f4 e4 d4 g4>/2"
+    |+ note (choose[0, 12])
+    |+ note shift
+    -- |+ note (scale "mixolydian" (irand 9))
+    -- # legato 3.0
+    # midichan 3
+    # amp 0.9
+
+
+do
+  resetCycles
+  -- hush
+  once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+  d5
+    $ stack
+    [
+      s "uni(3, 8)" # gain 1.4
+      , s "hc(4, 8, 1)"
+      , jux (iter 16) 
+        $ s "uni:1(5, 16, 1)" # pan (rand)
+      , sometimesBy 0.2 (rev) 
+        $ jux ((5/8)~>) 
+        $ s "ifdrums(7, 16, 1)" # n (choose[2..4]) # pan (rand)
+    ]
+    |* gain 1.2
+ 
+  
+    
