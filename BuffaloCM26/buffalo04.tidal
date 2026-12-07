@@ -1,0 +1,128 @@
+once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+
+once $ s "midi" # ccn 118 # ccv 127 # midichan 15
+
+setcps(120/240)
+
+
+let bat p = inhabit
+      [ ("bd", note "0")
+      , ("sn", note "2")
+      , ("cp", note "3")
+      , ("hc", note "8")
+      , ("sh", note "6")
+      , ("oh", note "10")
+      ] 
+      p # s "midi" # midichan 0 # legato 0.5 |- note 24
+
+do
+  resetCycles
+  once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+  d1
+    $ stack
+    [ 
+      bat "bd(4, 8)" # amp 1.0
+      , bat "bd(1, 16, 9)" # amp 1.0
+      -- , bat "cp(5, 16, 4)" # amp 1.0
+      , bat "~ sn ~ <sn sn sn ~>" # amp 1.0
+      -- , bat "[~ hc]*4" # amp 0.8
+      -- , bat "cp*16" # amp "[0.7 0.4 0.5 0.4]*4"
+      , bat "hc*16" # amp 0.9
+    ]
+  d2
+    $ s "midi(9, 16)"
+    # note "c4"
+    # legato 0.5
+    # midichan 1
+    # amp 0.5
+  d3
+    $ s "midi(9, 16, 3)"
+    # note "c4"
+    -- |+ note "0, 5"
+    # legato 0.5
+    # midichan 2
+    # amp 0.9
+  d7 
+    $ ccv (segment 128 $ slow 8 $ range 0 127 sine) 
+    # ccn 1 # s "midi" 
+    # midichan 1
+  d8
+    $ ccv (segment 128 $ slow 3 $ range 0 127 sine) 
+    # ccn 1 # s "midi" 
+    # midichan 2
+
+
+do
+  hush
+  once $ s "midi" # ccn 118 # ccv 127 # midichan 15
+
+do
+  resetCycles
+  once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+  d4
+    $ swingBy 0.05 8  
+    $ s "midi(10, 16, 1)"
+    # note "c5'min11"
+    -- |+ note (scale "hexDorian" "{0..12}%[5, 9]")
+    -- |+ note "0, 12"
+    -- |+ note (scale "messiaen3" "{0..9}%3")
+    # legato 0.55
+    # midichan 3
+    # amp 0.5
+
+do
+  -- resetCycles
+  -- once $ s "midi" # ccn 119 # ccv 127 # midichan 15
+  d1
+    $ swingBy 0.05 8  
+    $ stack
+    [ 
+      bat "hc*16" # amp "[0.7 0.4 0.5 0.4]*4" |* amp 1.2
+      , bat "bd(4, 8)" # amp 1.0
+      , bat "~ sn ~ sn" # amp 1.0
+      , bat "sh*16" # amp "[0.7 0.4 0.5 0.4]*4" |* amp 1.2      
+      -- , bat "bd(1, 16, 9)" # amp 1.0
+      -- , bat "cp(5, 16, 4)" # amp 1.0
+      -- , bat "[~ hc]*4" # amp 0.8
+    ]
+  d2
+    $ swingBy 0.05 8  
+    $ s "midi(5, 16, 9)"
+    # note "c5"
+    # legato 0.75
+    # midichan 1
+    # amp (range 0.5 1.0 $ slow 4 $ sine)
+  d7 
+    $ ccv (segment 128 $ slow 4 $ range 0 128 sine) 
+    # ccn 1 # s "midi" 
+    # midichan 1
+  d3
+    $ swingBy 0.05 8  
+    $ s "midi(5, 16, 1)"
+    # note "c4"
+    -- |+ note (scale "messiaen3" "{0..9}%3")
+    # legato 0.75
+    # midichan 2
+    # amp 0.5
+  d8
+    $ ccv (segment 128 $ slow 8 $ range 0 127 sine) 
+    # ccn 1 # s "midi" 
+    # midichan 2
+  d4
+    $ swingBy 0.05 8  
+    $ s "midi(10, 16, 1)"
+    # note "c5'min11"
+    -- |+ note (scale "hexDorian" "{0..12}%[5, 9]")
+    -- |+ note "0, 12"
+    -- |+ note (scale "messiaen3" "{0..9}%3")
+    # legato 0.55
+    # midichan 3
+    # amp 0.8
+
+  d9
+    $ ccv (segment 128 $ slow 8 $ range 0 127 sine) 
+    # ccn 1 # s "midi" 
+    # midichan 3    
+  
+  d9 silence
+

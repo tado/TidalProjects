@@ -6,6 +6,14 @@ setcps(105/240)
 
 hush
 
+let bat p = inhabit
+      [ ("bd", note "c3")
+      , ("sn", note "d3")
+      , ("cp", note "ds3")
+      , ("ch", note "gs3")
+      , ("oh", note "as3")
+      ] p # s "midi" # midichan 4 # legato 1.0
+
 do
   hush
   once $ s "midi" # ccn 118 # ccv 127 # midichan 15  
@@ -15,7 +23,7 @@ d12 ccv (segment 16 $ range 0 127 rand) # ccn 1 # s "midi"
 do
   let shift = "<0 0 5 -5 7 -7 2 -2>/4"
   -- let shift = 0
-  resetCycles
+  -- resetCycles
   -- hush
   once $ s "midi" # ccn 119 # ccv 127 # midichan 15
   d1
@@ -56,11 +64,26 @@ do
     -- # legato 3.0
     # midichan 3
     # amp 0.9
+  d5 $ stack
+    [ bat "bd(3, 8)" # amp 1.0
+    , bat "~ sn ~ sn" # amp 0.9
+    , bat "ch*16" # amp "[0.7 0.3 0.5 0.3]*4"
+    ]
+  d6
+    $ s "midi(3, 8)"
+    # note "<f4 e4 d4 g4>/2"
+    -- |+ note (choose[0, 12])
+    |+ note shift
+    -- |+ note (scale "mixolydian" (irand 9))
+    -- # legato 0.5
+    # midichan 5   
+    # amp 0.5
 
 
 do
   resetCycles
   -- hush
+  let shift = "<0 0 5 -5 7 -7 2 -2>/4"
   once $ s "midi" # ccn 119 # ccv 127 # midichan 15
   d5
     $ stack
@@ -75,5 +98,17 @@ do
     ]
     |* gain 1.2
  
-  
-    
+do
+  resetCycles
+  -- hush
+  let shift = "<0 0 5 -5 7 -7 2 -2>/4"
+  once $ s "midi" # ccn 119 # ccv 127 # midichan 15  
+  d6
+    $ s "midi(3, 8)"
+    # note "<f4 e4 d4 g4>/2"
+    -- |+ note (choose[0, 12])
+    |+ note shift
+    -- |+ note (scale "mixolydian" (irand 9))
+    -- # legato 0.5
+    # midichan 5   
+    # amp 0.5    
