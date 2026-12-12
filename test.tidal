@@ -1,4 +1,4 @@
-setcps(100/240)
+setcps(120/240)
 
 hush
 
@@ -7,43 +7,60 @@ unsolo 3
 unsolo 1
 
 d1
-  -- $ sometimesBy 0.1 (rev)
-  -- $ sometimesBy 0.2 (chop 2)
-  $ jux (("5"/14)~>)
-  $ s "kontakt(3, 14, 1)"
-  -- $ s "gamgon(11, 14, <0..13>/4)"
+  -- $ sometimesBy 0.2 (rev)
+  -- $ sometimesBy 0.1 (chop 2)
+  $ jux (("11"/16)~>)
+  $ s "kontakt(9, 16, [7, 11])"
   # note "c5"
-  |+ note (scale "pelog" "{0..19}%5")
-  # delay 0.9 # delaytime (9/14) # delayfeedback 0.5 # lock 1
+  |+ note (scale "pelog" "{0..11}%5")
+  -- # delay 0.5 # delaytime (11/16) # delayfeedback 0.5 # lock 1
   # pan (rand)
-  -- # room 0.9
-  # lpf (range 4000 12000 $ slow "8, 7" $ sine) # resonance 0.1
+  # lpf (range 400 8000 $ rand) # resonance 0.2
   |* gain 1.0
 
 d2
-  $ s "superbass(5, 14, <0..13>/6)"
-  # n 0
-  # note "c3"
-  -- |+ note (scale "pelog" "{0..5}%5")
-  -- # legato 0.5
-  # delay 0.9 # delaytime ("<3 5 9 11>/7"/14) # delayfeedback 0.25 # lock 1
-  # lpf (range 400 2000 $ slow "8, 12" $ sine) 
-  # amp 1.4  
-  # gain 1.3
+  -- $ sometimesBy 0.2 (rev)
+  -- $ sometimesBy 0.1 (chop 2)
+  $ jux (("11"/16)~>)
+  $ s "kontakt(14, 16)"
+  -- $ s "gamgon(11, 14, <0..13>/[4, 3])"
+  # note "c5"
+  |+ note (scale "pelog" "{0..9}%<1..9>/3")
+  -- # delay 0.9 # delaytime (5/16) # delayfeedback 0.5 # lock 1
+  # pan (rand)
+  -- # lpf (range 1000 12000 $ slow 8 $ rand) # resonance 0.1
+  |* gain 1
 
 d3
+  -- $ jux (("11"/16)~>)
+  $ s "superfm(16, 16)"
+  # note "c2"
+  -- |+ note (scale "pelog" "{0..9}%3")
+  |+ note "<0 12 19>*16"
+  # gain 1.4
+
+d4
+  $ jux (("11"/16)<~)
+  $ s "superfm(5, 16, 1)"
+  # note "c4"
+  -- |+ note (scale "pelog" "{0..9}%3")
+  |+ note "<0 7 12 19>*3"  
+  # gain 1.4  
+
+d5
   -- $ sometimesBy 0.1 (rev)
-  -- $ jux (("<9 11>/4"/14)~>)
+  -- $ jux (("11"/16)~>)
   $ stack
   [
-    s "uni(3, 7, <0..6>/7)" # gain 1.5
-    , s "~ cp:1(2, 7)"
-    , s "uni:2(5, 7, 3) ~" # n 2 # gain 0.8
+    s "uni(3, 8)" # gain 1.5
+    , s "~ uni:1(3, 8, 1)"
+    , s "hc(5, 8) ~"
+    -- , s "uni:2(5, 7, 3) ~" # n 2 # gain 0.8
   ]
-  -- # delay 0.5 # delaytime (5/16) # delayfeedback 0.5 # lock 1
+  # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
   -- # lpf (range 400 8000 $ slow 8 $ sine) # resonance 0.3
-  # shape 0.5
-  |* gain 1.3  
+  # shape 0.3
+  |* gain 1.0
 
 d2
   $ sometimesBy 0.1 (gap 2)
@@ -75,7 +92,7 @@ d4
 unsolo 4
 
 d4
-  $ jux (("11, 9"/16)~>)
+  -- $ jux (("11, 9"/16)~>)
   $ s "massive(11, 16, 3)" # n 2
   # note "c5"
   |+ note (scale "pelog" "{0..[9, 12]}%5")
