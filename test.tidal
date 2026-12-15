@@ -9,35 +9,37 @@ unsolo 1
 d1
   -- $ sometimesBy 0.2 (rev)
   -- $ sometimesBy 0.1 (chop 2)
-  $ jux (("5"/16)~>)
-  $ s "kontakt(5, 16, 1)"
-  # note "c5"
-  |+ note (scale "pelog" "{0..9}%[5, 3]")
-  # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
-  # pan (rand)
-  # lpf (range 400 8000 $ rand) # resonance 0.2
-  |* gain 0.9
+  -- $ jux (("5"/16)~>)
+  $ s "kontakt(11, 16)"
+  # note "<e3 b3>*7"
+  -- |+ note (scale "pelog" "{0..9}%[5, 3]")
+  -- # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
+  -- # pan (rand)
+  -- # lpf (range 400 8000 $ rand) # resonance 0.2
+  # amp 1.9
+  |* gain 1.0
 
 d2
-  -- $ sometimesBy 0.2 (rev)
+  $ sometimesBy 0.2 (rev)
   -- $ sometimesBy 0.1 (chop 2)
   $ jux (("11"/16)~>)
-  $ s "kontakt(14, 16)"
+  $ s "kontakt(11, 16, 1)"
   -- $ s "gamgon(11, 14, <0..13>/[4, 3])"
   # note "c5"
-  |+ note (scale "pelog" "{0..5}%<1..9>/3")
+  |+ note (scale "pelog" "{0..19}%5")
+  -- |+ note "0, 7"
   -- # delay 0.9 # delaytime (5/16) # delayfeedback 0.5 # lock 1
   # pan (rand)
   -- # lpf (range 1000 12000 $ slow 8 $ rand) # resonance 0.1
-  |* gain 1
+  |* gain 1.0
 
 d3
-  $ s "massive(9, 16)"
+  $ s "massive(5, 16)"
   # note "c3"
   # n 0
-  |+ note (scale "pelog" "{0..5}%3")
-  -- |+ note "<0 12>*16"
-  # lpf (range 100 1000 $ slow 8 $ rand) # resonance 0.3
+  -- |+ note (scale "iraq" "{0..9}%3")
+  |+ note "<0 12>*16"
+  -- # lpf (range 100 1000 $ slow 8 sine) # resonance 0.2
   # gain 0.9
 
 d4
@@ -46,18 +48,20 @@ d4
   -- $ jux (("11"/16)<~)
   $ stack
   [
-    s "<battery(3, 8) <battery(1, 8, 1) ~ >>" # n 0
-    , s "battery(1, 8, 2)" # n 2
+    -- s "<battery(3, 8) <battery(1, 8, 1) ~ >>" # n 0
+    s "battery(3, 8)" # n 0
+    , s "battery(2, 8, 2)" # n 2
     -- , s "battery(7, 16, 1)" # n 3
     -- , s "battery(2, 2)" # n 5
-    -- , s "battery(9, 16, 5)" # n 8
-    , s "mrdk13(11, 16)" # n (irand 100) # gain 1.0
+    -- , s "~ battery(5, 8, 5)" # n 8
+    , s "mrdk1(9, 16)" # n (irand 100) # gain 1.1
+    , s "mrdk2(9, 16, 3)" # n (irand 100) # gain 1.1
     -- , s "battery(3, 16, 1)" # n ((irand 12) + 12)
     -- , s "~ battery(5, 8)" # n 8
     -- , s "hc(5, 8) ~"
     -- , s "uni:1(5, 16, 3)" # n 1 
   ]
-  # delay 0.75 # delaytime (9/16) # delayfeedback 0.5 # lock 1
+  # delay 0.5 # delaytime (11/16) # delayfeedback 0.5 # lock 1
   -- # lpf (range 1000 10000 $ slow 8 $ sine) # resonance 0.1
   -- # shape 0.3
   |* gain 1.0
