@@ -2,45 +2,88 @@ setcps(110/240)
 
 hush
 
-unsolo 3
+d1
+  $ s "massive/2" # n 4
+  # note "c5"
+  # gain 1.5
 
-unsolo 1
+d1
+  $ s "massive(1, 1)" # n 4
+  # note "<c4'sus4 c4'sus2>"
+  |+ note "12, 5, 0"
+  -- |+ note (scale "pelog" "{0..[9, 15]}%5")
+  # lpf (range 400 12000 $ rand) # resonance 0.2
+  -- # delay 0.5 # delaytime (11/16) # delayfeedback 0.85 # lock 1
+  # room 0.8
+  # gain 1.2
+
+d2
+  $ s "massive*4" # n 0
+  # note "<c3 f3 d3 g3 e3>/4"
+  -- |+ note "0, 12"
+  # lpf (range 400 12000 $ rand) # resonance 0.3
+  # room 0.8
+  # gain 1.5
+
+d3
+  -- $ s "massive*16" # n 4
+  $ jux ((9/16)<~)
+  $ s "game*16" # n 0
+  -- $ s "kontakt*16" # n 0
+  # legato 2.0
+  # note "c5"
+  |+ note (scale "pelog" "{0..9}%[4, 5]")
+  -- |+ note "<0 12 24>*16"
+  -- |+ note "0, 5"
+  # lpf (range 400 12000 $ rand) # resonance 0.3
+  # delay 1.0 # delaytime (9/16) # delayfeedback 0.5 # lock 1
+  # room 0.8
+  # gain 1
 
 d1
   -- $ sometimesBy 0.2 (rev)
   -- $ sometimesBy 0.1 (chop 2)
-  -- $ jux (("5"/16)~>)
-  $ s "kontakt(11, 16)"
-  # note "<e3 b3>*7"
+  $ s "game(5, 16)"
+  # note "c3 g3"
+  # n 0
   -- |+ note (scale "pelog" "{0..9}%[5, 3]")
-  -- # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
-  -- # pan (rand)
+  -- # delay 0.5 # delaytime (11/16) # delayfeedback 0.5 # lock 1
+  # pan (rand)
   -- # lpf (range 400 8000 $ rand) # resonance 0.2
-  # amp 1.9
+  # legato 1.5
+  # room 0.8
   |* gain 1.0
 
 d2
   $ sometimesBy 0.2 (rev)
   -- $ sometimesBy 0.1 (chop 2)
-  $ jux (("11"/16)~>)
-  $ s "kontakt(11, 16, 1)"
-  -- $ s "gamgon(11, 14, <0..13>/[4, 3])"
-  # note "c5"
-  |+ note (scale "pelog" "{0..19}%5")
+  $ jux (("5"/16)~>)
+  $ s "game(5, 16, 1)"
+  -- $ s "kontakt(5, 16, 1)"
+  -- $ s "gambon(9, 16, 1)"
+  # note "c4"
+  |+ note 0
+  -- |* note "[0.99, 1.01]"
+  -- # n (choose[0..3])
+  # n 0
+  |+ note (scale "pelog" "{0..[15, 19]}%5")
+  # legato 2.0
   -- |+ note "0, 7"
-  -- # delay 0.9 # delaytime (5/16) # delayfeedback 0.5 # lock 1
+  # delay 0.5 # delaytime (5/16) # delayfeedback 0.5 # lock 1
   # pan (rand)
-  -- # lpf (range 1000 12000 $ slow 8 $ rand) # resonance 0.1
-  |* gain 1.0
+  -- # room 0.5
+  -- # lpf (range 8000 12000 $ slow 8 $ rand) # resonance 0.3
+  # amp (range 1.0 1.8 $ rand)
+  |* gain 0.9
 
 d3
-  $ s "massive(5, 16)"
+  $ s "massive(11, 16)"
   # note "c3"
   # n 0
   -- |+ note (scale "iraq" "{0..9}%3")
   |+ note "<0 12>*16"
   -- # lpf (range 100 1000 $ slow 8 sine) # resonance 0.2
-  # gain 0.9
+  # gain 1.0
 
 d4
   -- $ sometimesBy 0.1 (rev)
@@ -49,22 +92,23 @@ d4
   $ stack
   [
     -- s "<battery(3, 8) <battery(1, 8, 1) ~ >>" # n 0
-    s "battery(3, 8)" # n 0
+    s "battery(4, 8)" # n 0
+    , s "battery(4, 8, 1)" # n 8
     , s "battery(2, 8, 2)" # n 2
     -- , s "battery(7, 16, 1)" # n 3
     -- , s "battery(2, 2)" # n 5
     -- , s "~ battery(5, 8, 5)" # n 8
-    , s "mrdk1(9, 16)" # n (irand 100) # gain 1.1
-    , s "mrdk2(9, 16, 3)" # n (irand 100) # gain 1.1
+    , s "mrdk2(9, 16)" # n (irand 100) # gain 1.1
+    -- , s "mrdk2(9, 16, 3)" # n (irand 100) # gain 1.1
     -- , s "battery(3, 16, 1)" # n ((irand 12) + 12)
     -- , s "~ battery(5, 8)" # n 8
     -- , s "hc(5, 8) ~"
     -- , s "uni:1(5, 16, 3)" # n 1 
   ]
-  # delay 0.5 # delaytime (11/16) # delayfeedback 0.5 # lock 1
+  # delay 1.0 # delaytime (11/16) # delayfeedback 0.5 # lock 1
   -- # lpf (range 1000 10000 $ slow 8 $ sine) # resonance 0.1
   -- # shape 0.3
-  |* gain 1.0
+  |* gain 1.1
 
 d2
   $ sometimesBy 0.1 (gap 2)
