@@ -12,8 +12,8 @@ d1
   [
     -- s "bt ~ [~ [~ bt]] ~" # gain 1.4 # n 0
     s "bt*4" # n 0 # gain 1.3
-    , s "bt(9, 16, 1)" # n 8
-    , s "bt(2, 4, 1)" # n 4
+    , s "bt(4, 8, 1)" # n 8
+    -- , s "bt(2, 4, 1)" # n 4
     -- , s "bt(16, 16)" # n 4
     -- , s "uni:1(9, 16, 3)" # pan (rand) # gain 0.9
     -- , s "bt(11, 16, 3)" # n 7
@@ -21,19 +21,21 @@ d1
     -- , s "ifdrums(16, 16)" # gain 1.0 # n (range 1 3 $ rand)
   ]
   |+ n 0
-  # delay 0.1 # delaytime (3/16) # delayfeedback 0.5 # lock 1
+  -- # delay 0.1 # delaytime (3/16) # delayfeedback 0.5 # lock 1
   -- # lpf (range 400 12000 $ slow 12 sine) # resonance 0.2
   -- # hpf 1000
   # amp 1.5
   |* gain 1.3
   
 d2
-  $ s "ms(7, 16, 1)" # n 0  
-  # delay 0.75 # delaytime (9/16) # delayfeedback 0.25 # lock 1
+  $ s "ms [~ ~ ~ ms]" # n 0
+  # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
   # amp (range 1.0 1.8 $ slow 12 sine)
   # note "c3"
   |+ note "<0 12>*8"
-  # gain 0.9
+  # gain 1.0
+
+  
 
 d3
   $ jux ((11/16)<~)

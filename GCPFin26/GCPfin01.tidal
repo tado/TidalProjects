@@ -1,0 +1,105 @@
+setcps(130/240)
+
+hush
+
+all $ swingBy (1/9) 9
+
+all id
+
+d1
+  -- $ jux ((5/16)~>)
+  $ stack 
+  [
+    -- s "bt ~ [~ [~ bt]] ~" # gain 1.4 # n 0
+    s "bt*4" # n 0 # gain 1.7
+    , s "bt(4, 8, 1)" # n 8
+    , s "bt(2, 4, 1)" # n 4 # gain 1.2
+    -- , s "bt(16, 16)" # n 4
+    , s "uni:2(9, 16, 3)" # pan (rand) # gain 0.8
+    -- , s "bt(11, 16, 3)" # n 7
+  ]
+  |+ n 12
+  -- # delay 0.1 # delaytime (3/16) # delayfeedback 0.5 # lock 1
+  -- # lpf (range 400 12000 $ slow 12 sine) # resonance 0.2
+  -- # hpf 1000
+  |* amp 2.0
+  |* gain 1.5
+  
+d2
+  $ s "[~ ms]*4" # n 0
+  -- $ s "ms [~ ~ ~ ms]" # n 0
+  # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
+  # amp (range 1.0 1.6 $ slow 8 sine)
+  # lpf (range 400 8000 $ slow 12 sine) # resonance 0.2
+  # note "c3"
+  # legato 0.5
+  |+ note "<0 12>*4"
+  # gain 1.0
+
+d3
+  $ s "sfh(9, 16, 3)"
+  # n "{0..100}%13"
+  # note (scale "yu" "{0..4}%5")
+  |* note "[1.01, 0.99]"
+  # legato 1.0
+  # delay 0.5 # delaytime (9/16) # delayfeedback 0.5 # lock 1
+  # lpf (range 800 8000 $ slow 8 sine) # resonance 0.3
+  # gain 1.0
+
+d3
+  $ s "ppsyn(9, 16, 1)"
+  # n "{0..100}%13"
+  |* note "[1.01, 0.99]"
+  # legato 0.75
+  # delay 0.5 # delaytime (11/16) # delayfeedback 0.5 # lock 1
+  # lpf (range 800 8000 $ slow 4 sine) # resonance 0.4
+  # gain 1.0
+
+d3
+  $ jux (("9"/16)~>)
+  $ s "ppcp(9, 16, 1)"
+  # n "{0..100}%3"
+  # pan (rand)
+  |* note "[1.001, 0.999]"
+  -- # delay 0.5 # delaytime (3/16) # delayfeedback 0.5 # lock 1
+  -- # lpf (range 1000 12000 $ slow 8 sine) # resonance 0.3
+  # gain 1.2
+
+d3
+  $ jux ((11/16)<~)
+  $ s "ms(9, 16, 1)" # n 4
+  # lpf (range 200 2000 $ slow 4 sine) # resonance 0.3
+  # note "c4"
+  |+ note (scale "pelog" "{0..19}%5")
+  # delay 0.5 # delaytime (7/16) # delayfeedback 0.25 # lock 1    
+  # pan (rand)
+  # gain 0.9
+  
+d3
+  $ s "kon(9, 16, 1)"  
+  # pan (rand)
+  -- # n "<0 6>*16"
+  # gain 1.1
+
+d4
+  $ jux ((4/16)~>)
+  $ s "bk*4"
+  # legato 1.0
+  -- # note "0, 7"  
+  # lpf (range 200 8000 $ slow 12 sine) # resonance 0.3
+  -- # delay 0.9 # delaytime (11/16) # delayfeedback 0.5 # lock 1  
+  # room 0.9 # size 0.8
+  # gain 1.0
+
+d2
+  $ s "ms(9, 16, 1)" # n 0
+  -- # delay 0.5 # delaytime (9/16) # delayfeedback 0.25 # lock 1
+  # lpf (range 200 8000 $ slow 8 sine) # resonance 0.2
+  # note "c4"
+  # amp 1.2
+  # gain 1.2
+
+d4 silence
+
+
+  
