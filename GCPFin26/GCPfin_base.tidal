@@ -4,6 +4,15 @@ all $ swingBy (1/9) 9
 
 all id
 
+d1
+  $ s "cp*8"
+  -- # note "c8"
+  -- # legato 0.2
+  # pan "[0.0 1.0]*4"
+  # gain 1.8
+
+  hush
+
 do
   -- hush
   d1
@@ -13,13 +22,13 @@ do
       -- s "bt ~ [~ [~ bt]] ~" # gain 1.4 # n 0
       s "bt*4" # n 0 # gain 2.0
       , whenmod 4 3 (ply "1 1 1 2") $ s "[~ bt]*4" # n 8
-      , s "cp(9, 16)" # gain 0.7
+      -- , s "cp(9, 16)" # gain 0.7
       -- , s "bt(2, 4, 1)" # n 4
       -- , s "bt(16, 16)" # n 4
       -- , s "uni:2(9, 16, 3)" # pan (rand) # gain 0.8
       -- , s "bt(11, 16, 3)" # n 7
     ]
-    |+ n 24
+    |+ n 0
     -- # delay 0.1 # delaytime (3/16) # delayfeedback 0.5 # lock 1
     -- # lpf (range 400 12000 $ slow 12 sine) # resonance 0.2
     -- # hpf 1000
@@ -34,7 +43,7 @@ d2
   # voice 0.6
   # lpf (range 400 12000 $ slow 12 sine) # resonance 0.3
   # note "c3"
-  |+ note "0 0 12 0"
+  -- |+ note "0 0 12 0"
   # legato "[0.4 1.0]*2"
   # gain 1.0
 
@@ -50,15 +59,15 @@ d3
   # gain 1.0
 
 d3
-  $ jux (rev)
-  $ off (9/16) id
+  -- $ jux (rev)
+  -- $ off (9/16) id
   $ s "ppsyn(5, 16, 1)"
   # n "{0..100}%9"
   |* note "[1.001, 0.999]"  
   # pan (rand)
   # legato 1.0
-  # lpf (range 8000 18000 $ slow 4 rand) # resonance 0.3
-  # gain 1.1
+  -- # lpf (range 8000 18000 $ slow 4 rand) # resonance 0.3
+  # gain 1.2
 
 d3
   $ jux (("9"/16)~>)
@@ -104,7 +113,7 @@ d1
 do
   -- hush
   d1
-    $ off (7/16) (|* gain 0.5)
+    -- $ off (7/16) (|* gain 0.5)
     $ stack 
     [
       -- s "bt ~ [~ [~ bt]] ~" # gain 1.4 # n 0
@@ -162,15 +171,15 @@ d5
   # pan (rand)
   -- |+ note (scale "pelog" "{0..3}%5")
   -- # n "<0 19>*16"
-  # gain 1.1
+  # gain 1.2
 
 d5
   $ slow 2
   $ s "supermoog(5, 16, <0..15>/8)"
   # note "c2"
   |+ note "[-0.04, 0.04]"
-  |+ note (scale "pelog" "{0..9}%3")
-  -- |+ note (scale "mixolydian" "{0..24}%[5, 3]")
+  |+ note (scale "pelog" "{0..24}%3")
+  --- |+ note (scale "mixolydian" "{0..24}%[5, 3]")
   -- |+ note shift
   # lpf (range 100 2000 $ rand) # resonance 0.3
   # attack 2 # sustain 2
@@ -206,7 +215,7 @@ do
     # note "c3"
     |+ note shift
     |+ note (choose[0, 12])
-    # gain 1.0  
+    # gain 1.0
   d5
     $ s "superzow(3, 8)" 
     -- $ s "superzow"
@@ -225,9 +234,9 @@ do
 d3
   $ s "supersawfbk/2"
   # note "c2"
-  # rq 0.9
+  # rq 0.3
   # legato 3.0
-  # wet 0.0
+  # wet 1.0
   # room 0.2 # size 0.9
   -- # tremolodepth 0.9 # tremolorate 4
   -- # enhance 0.9
@@ -252,12 +261,13 @@ d4
 do
   hush
   d1
+    -- $ off (1/256) id
     -- $ off (1/128) id
     -- $ off (1/64) id
     -- $ off (1/32) id
     -- $ off (1/16) id
     -- $ off (3/16) id
-    $ off (6/16) id
+    -- $ off (6/16) id
     $ off (9/16) id
     $ s "bev/4"
     # legato 4.0
@@ -275,7 +285,7 @@ d2
   -- # legato 4.0 # release 0.0
   -- # leslie 0.5 # lrate 0.2 # lsize 0.8
   # room 0.5 # size 0.9
-  # gain 1.0
+  # gain 1.5
 
 d3
   $ s "supersawfbk/2"
